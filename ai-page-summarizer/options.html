@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Summarizer Preferences</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>
+      <span class="logo">✦</span>
+      AI Summarizer Preferences
+    </h1>
+    <p class="subtitle">Customize how the extension behaves. No setup required — it just works.</p>
+
+    <div class="info-box">
+      <strong>🔒 How it works:</strong> The extension calls our backend, which talks to Google
+      Gemini on your behalf. Your API key is stored securely on the server — never in your
+      browser, never in the extension code.
+    </div>
+
+    <div class="card">
+      <h2>Preferences</h2>
+
+      <div class="field">
+        <label for="bullet-count">Default bullet count</label>
+        <select id="bullet-count">
+          <option value="3">3 bullets (concise)</option>
+          <option value="5" selected>5 bullets (balanced)</option>
+          <option value="7">7 bullets (detailed)</option>
+        </select>
+        <div class="help">How many summary bullets to generate by default.</div>
+      </div>
+
+      <div class="field checkbox-row">
+        <input type="checkbox" id="enable-cache" checked />
+        <label for="enable-cache">Cache summaries for 24 hours (saves time on revisits)</label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="save-btn">Save Preferences</button>
+      <button class="secondary" id="clear-cache-btn">Clear Cache</button>
+    </div>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

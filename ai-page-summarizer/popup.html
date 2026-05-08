@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Page Summarizer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-left">
+        <div class="logo" aria-hidden="true">✦</div>
+        <h1 class="app-title">AI Summarizer</h1>
+      </div>
+      <div class="header-right">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button id="settings-btn" class="icon-btn" aria-label="Open settings" title="Settings">
+          <span aria-hidden="true">⚙</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="page-info" aria-label="Current page">
+      <div id="page-title" class="page-title" title="">Loading…</div>
+      <div id="page-url" class="page-url"></div>
+    </section>
+
+    <section class="controls">
+      <div class="bullet-selector" role="radiogroup" aria-label="Number of bullet points">
+        <span class="control-label">Bullets:</span>
+        <button class="chip" data-bullets="3" role="radio" aria-checked="false">3</button>
+        <button class="chip chip-active" data-bullets="5" role="radio" aria-checked="true">5</button>
+        <button class="chip" data-bullets="7" role="radio" aria-checked="false">7</button>
+      </div>
+
+      <div class="button-row">
+        <button id="summarize-btn" class="primary-btn">
+          <span class="btn-text">Summarize Page</span>
+        </button>
+        <button id="clear-btn" class="secondary-btn" hidden>Clear</button>
+      </div>
+    </section>
+
+    <section id="loading" class="loading" hidden aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loading-text" class="loading-text">Extracting content…</p>
+    </section>
+
+    <section id="summary" class="summary" hidden aria-live="polite">
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-icon" aria-hidden="true">⏱</span>
+          <span id="reading-time" class="stat-value">—</span>
+          <span class="stat-label">min read</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon" aria-hidden="true">📝</span>
+          <span id="word-count" class="stat-value">—</span>
+          <span class="stat-label">words</span>
+        </div>
+        <div class="stat" id="cache-indicator" hidden>
+          <span class="stat-icon" aria-hidden="true">💾</span>
+          <span class="stat-label">cached</span>
+        </div>
+      </div>
+
+      <div id="topics-container" class="topics" hidden>
+        <div id="topics" class="topic-list"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title">Summary</h2>
+          <button id="copy-bullets" class="text-btn" aria-label="Copy summary to clipboard">Copy</button>
+        </div>
+        <ul id="bullets" class="bullet-list"></ul>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Key Insights</h2>
+        <ul id="insights" class="insight-list"></ul>
+      </div>
+
+      <div class="actions">
+        <button id="highlight-btn" class="secondary-btn">
+          <span class="btn-icon" aria-hidden="true">✨</span>
+          Highlight on page
+        </button>
+        <button id="refresh-btn" class="secondary-btn" title="Re-summarize">
+          <span class="btn-icon" aria-hidden="true">↻</span>
+          Refresh
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span id="status" class="status"></span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
